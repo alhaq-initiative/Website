@@ -4,7 +4,7 @@
 
 - **Name:** Al-Haq Initiative (مبادرة الحق)
 - **Type:** Static multi-page website with Islamic digital tools
-- **Domain:** alhaq-initiative.org
+- **Domain:** alhaq.uk/initiative
 - **Firebase Project:** alhaq-initiative
 - **Hosting Target:** initiative (site ID: alhaq-initiative)
 - **Branch:** `master` is the production branch

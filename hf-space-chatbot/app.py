@@ -35,7 +35,6 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "https://alhaq.uk", "https://www.alhaq.uk",
-        "https://alhaq-initiative.org", "https://www.alhaq-initiative.org",
         "https://amnishield.com", "https://www.amnishield.com",
         "https://habibmukhlis.github.io",
         "https://app.amnishield.com", "http://localhost:3000",
@@ -48,14 +47,14 @@ app.add_middleware(
 )
 
 ALLOWED_HOSTS = {
-    "alhaq.uk", "www.alhaq.uk", "alhaq-initiative.org",
-    "www.alhaq-initiative.org", "amnishield.com", "www.amnishield.com",
+    "alhaq.uk", "www.alhaq.uk",
+    "amnishield.com", "www.amnishield.com",
     "habibmukhlis.github.io",
 }
 LIVE_SITE_URLS = tuple(
     value.strip() for value in os.getenv(
         "LIVE_SITE_URLS",
-        "https://alhaq-initiative.org/,https://alhaq.uk/,https://amnishield.com/,https://habibmukhlis.github.io/",
+        "https://alhaq.uk/initiative/,https://alhaq.uk/,https://amnishield.com/,https://habibmukhlis.github.io/",
     ).split(",") if value.strip()
 )
 LIVE_REFRESH_SECONDS = int(os.getenv("LIVE_REFRESH_SECONDS", "300"))
@@ -204,21 +203,23 @@ def indexed_context(query: str) -> str:
 
 
 LINKS = """WORKING ABSOLUTE LINKS:
-- Al-Haq Initiative: https://alhaq-initiative.org/
-- Initiative Projects: https://alhaq-initiative.org/services.html
-- Initiative Products: https://alhaq-initiative.org/products.html
-- Initiative Library: https://alhaq-initiative.org/library.html
-- Quran reader: https://alhaq-initiative.org/quran.html
-- Al-Haq Hub: https://alhaq-initiative.org/alhaq-hub.html
-- Al-Haq Hub beta: https://alhaq-initiative.org/alhaq-hub-join-beta.html
-- Initiative Contact: https://alhaq-initiative.org/contact.html
-- Initiative Support: https://alhaq-initiative.org/donate.html
+- Al-Haq Initiative: https://alhaq.uk/initiative/
+- Initiative About: https://alhaq.uk/initiative/about/
+- Initiative Library: https://alhaq.uk/initiative/library/
+- Initiative Publications: https://alhaq.uk/initiative/publications/
+- Initiative Media: https://alhaq.uk/initiative/media/
+- Initiative Infographics: https://alhaq.uk/initiative/infographics/
+- Initiative Golden Speech: https://alhaq.uk/initiative/golden-speech/
+- Quran reader: https://alhaq.uk/initiative/quran.html
+- Al-Haq Hub: https://alhaq.uk/initiative/alhaq-hub.html
+- Al-Haq Hub beta: https://alhaq.uk/initiative/alhaq-hub-join-beta.html
+- Initiative Support: https://alhaq.uk/support
 - Al-Haq Studio: https://alhaq.uk/
-- Studio Products: https://alhaq.uk/products.html
-- Platen: https://alhaq.uk/platen.html
-- AmniBlur: https://alhaq.uk/amniblur.html
-- AmniSpace: https://alhaq.uk/AmniSpace.html
-- AmniGuard: https://alhaq.uk/amniguard.html
+- Studio Products: https://alhaq.uk/products
+- Platen: https://alhaq.uk/platen
+- AmniBlur: https://alhaq.uk/amniblur
+- AmniSpace: https://alhaq.uk/AmniSpace
+- AmniGuard: https://alhaq.uk/amniguard
 - AmniShield: https://amnishield.com/
 - Personal portfolio: https://habibmukhlis.github.io/
 - Portfolio projects: https://habibmukhlis.github.io/#projects
@@ -258,8 +259,8 @@ def fallback(payload: ChatPayload) -> str:
     if any(term in query for term in ("studio", "platen", "amniblur", "amniguard")):
         return "Al-Haq Studio is the software studio behind these digital products and services. Explore [Al-Haq Studio](https://alhaq.uk/)."
     if any(term in query for term in ("quran", "library", "initiative")):
-        return "The Al-Haq Initiative site contains the research, library, Quran reader, and community projects. Start at [Al-Haq Initiative](https://alhaq-initiative.org/)."
-    return "I can help with Habib's portfolio, the Al-Haq Initiative, Al-Haq Studio, and AmniShield. Start at [Habib's Portfolio](https://habibmukhlis.github.io/) or [Al-Haq Initiative](https://alhaq-initiative.org/)."
+        return "The Al-Haq Initiative hub contains the research, library, publications, and community projects. Start at [Al-Haq Initiative](https://alhaq.uk/initiative/)."
+    return "I can help with Habib's portfolio, the Al-Haq Initiative, Al-Haq Studio, and AmniShield. Start at [Habib's Portfolio](https://habibmukhlis.github.io/) or [Al-Haq Initiative](https://alhaq.uk/initiative/)."
 
 
 @app.post("/api/chat")
