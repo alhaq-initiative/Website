@@ -11,7 +11,7 @@ description: Workspace context and coding standards for the Al-Haq Initiative we
 | Key | Value |
 |---|---|
 | Project | Al-Haq Initiative (مبادرة الحق) |
-| Domain | alhaq-initiative.org |
+| Domain | alhaq.uk/initiative |
 | Firebase Project | alhaq-initiative |
 | Hosting Target | initiative |
 | Production Branch | master |

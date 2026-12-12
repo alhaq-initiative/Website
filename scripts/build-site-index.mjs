@@ -14,7 +14,38 @@ import path from 'node:path';
 
 const REPO_ROOT = process.cwd();
 const OUT_PATH = path.join(REPO_ROOT, 'hf-space-chatbot', 'site_index.json');
-const SITE_BASE = 'https://alhaq-initiative.org';
+const SITE_BASE = 'https://alhaq.uk/initiative';
+
+function toSiteUrl(relUrl) {
+  if (!relUrl) return `${SITE_BASE}/`;
+  if (relUrl.startsWith('http://') || relUrl.startsWith('https://')) {
+    return relUrl;
+  }
+  const legalMap = {
+    '/legal/docs.html': 'https://alhaq.uk/legal/',
+    '/legal/privacy_hub.html': 'https://alhaq.uk/legal/privacy',
+    '/legal/terms_hub.html': 'https://alhaq.uk/legal/terms',
+  };
+  if (legalMap[relUrl]) return legalMap[relUrl];
+  if (relUrl.startsWith('/legal/')) return `https://alhaq.uk${relUrl}`;
+  const migratedMap = {
+    '/': `${SITE_BASE}/`,
+    '/about.html': `${SITE_BASE}/about/`,
+    '/services.html': `${SITE_BASE}/`,
+    '/library.html': `${SITE_BASE}/library/`,
+    '/publications.html': `${SITE_BASE}/publications/`,
+    '/media.html': `${SITE_BASE}/media/`,
+    '/all-infographics.html': `${SITE_BASE}/infographics/`,
+    '/golden-speech.html': `${SITE_BASE}/golden-speech/`,
+    '/products.html': 'https://alhaq.uk/products',
+    '/help.html': 'https://alhaq.uk/support',
+    '/contact.html': 'https://alhaq.uk/support',
+    '/donate.html': 'https://alhaq.uk/support',
+    '/docs.html': 'https://alhaq.uk/legal/',
+  };
+  if (migratedMap[relUrl]) return migratedMap[relUrl];
+  return SITE_BASE + (relUrl.startsWith('/') ? relUrl : '/' + relUrl);
+}
 
 // Pages to include (relative to repo root). amn-site/ subpages and deep
 // legal docs are excluded to keep the index small; the bot already has
@@ -180,7 +211,7 @@ async function main() {
       records.push({
         id: `${rel}#${idx}`,
         page: meta.title,
-        url: SITE_BASE + meta.url,
+        url: toSiteUrl(meta.url),
         lang: 'en',
         text: c,
       });
@@ -202,7 +233,7 @@ async function main() {
           records.push({
             id: `library-book/${key}#${idx}`,
             page: `Library — ${b.title || key}`,
-            url: `${SITE_BASE}/library.html`,
+            url: `${SITE_BASE}/library/`,
             lang: 'en',
             text: c,
           });
@@ -265,7 +296,7 @@ async function main() {
         records.push({
           id: `${folder}/${file}#${idx}`,
           page: meta.title,
-          url: SITE_BASE + meta.url,
+          url: toSiteUrl(meta.url),
           lang,
           text: c,
         });
@@ -279,7 +310,7 @@ async function main() {
   // Canonical list of valid site URLs for link sanitization and validation
   const valid_urls = Array.from(new Set([
     `${SITE_BASE}/`,
-    ...Object.values(PAGE_META).map(m => `${SITE_BASE}${m.url}`),
+    ...Object.values(PAGE_META).map(m => toSiteUrl(m.url)),
     'https://amnishield.com',
     'https://amnishield.com/download/',
     'https://amnishield.com/faq/',
@@ -364,12 +395,16 @@ async function main() {
     }
   }
 
-  // Write site_index.json to current repo and sync to sibling repos
-  const TARGET_OUT_PATHS = [
-    OUT_PATH,
-    path.join(STUDIO_ROOT, 'hf-space-chatbot', 'site_index.json'),
-    path.join(AMNSHIELD_ROOT, 'hf-space-chatbot', 'site_index.json'),
-  ];
+  // Write site_index.json to current repo and sync to existing sibling repos
+  const TARGET_OUT_PATHS = [OUT_PATH];
+  for (const siblingRoot of [STUDIO_ROOT, AMNSHIELD_ROOT]) {
+    try {
+      await fs.access(siblingRoot);
+      TARGET_OUT_PATHS.push(path.join(siblingRoot, 'hf-space-chatbot', 'site_index.json'));
+    } catch {
+      // Sibling repository not present locally; skip without creating directories
+    }
+  }
 
   payload.chunk_count = records.length;
 

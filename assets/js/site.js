@@ -79,8 +79,8 @@
     const pathLower = location.pathname.toLowerCase();
     const hostLower = location.hostname.toLowerCase();
     const isAmnHost =
-      hostLower === 'amn.alhaq-initiative.org' ||
-      hostLower.endsWith('.amn.alhaq-initiative.org');
+      hostLower === 'amnishield.com' ||
+      hostLower.endsWith('.amnishield.com');
     const isAmnExperience =
       isAmnHost ||
       pathLower.startsWith('/amn-site') ||
@@ -151,7 +151,7 @@
     } catch (_) {}
     // Ensure a canonical link pointing to the primary domain for SEO
     try {
-      const CANON_HOST = 'https://alhaq-initiative.org';
+      const CANON_HOST = 'https://alhaq.uk/initiative';
       const existing = document.querySelector('link[rel="canonical"]');
       const url = new URL(location.href);
       // Build canonical path: drop hash, keep pathname (including language prefixes), keep no query
@@ -161,7 +161,7 @@
         canonicalPath = canonicalPath.slice(0, -'/index.html'.length) || '/';
       }
       const canonicalHref =
-        CANON_HOST +
+        (canonicalPath.toLowerCase().startsWith('/legal/') ? 'https://alhaq.uk' : CANON_HOST) +
         (canonicalPath.startsWith('/') ? canonicalPath : '/' + canonicalPath);
       if (existing) {
         if (existing.getAttribute('href') !== canonicalHref)
@@ -1073,9 +1073,9 @@
             block.style.lineHeight = '1.4';
             block.innerHTML = `
               <div style="max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;color:#d1d5db;">
-                <div><strong style=\"color:#fef08a;\">Info:</strong> <a href=\"mailto:info@alhaq-initiative.org\" style=\"color:#93c5fd;\">info@alhaq-initiative.org</a></div>
-                <div><strong style=\"color:#fef08a;\">Contact:</strong> <a href=\"mailto:contact@alhaq-initiative.org\" style=\"color:#93c5fd;\">contact@alhaq-initiative.org</a></div>
-                <div><strong style=\"color:#fef08a;\">Support:</strong> <a href=\"mailto:support@alhaq-initiative.org\" style=\"color:#93c5fd;\">support@alhaq-initiative.org</a></div>
+                <div><strong style=\"color:#fef08a;\">Info:</strong> <a href=\"mailto:info@alhaq.uk\" style=\"color:#93c5fd;\">info@alhaq.uk</a></div>
+                <div><strong style=\"color:#fef08a;\">Contact:</strong> <a href=\"mailto:contact@alhaq.uk\" style=\"color:#93c5fd;\">contact@alhaq.uk</a></div>
+                <div><strong style=\"color:#fef08a;\">Support:</strong> <a href=\"mailto:support@alhaq.uk\" style=\"color:#93c5fd;\">support@alhaq.uk</a></div>
               </div>`;
             const insertionPoint = footer.querySelector(
               'p.mt-8, p.text-sm, p.text-xs'
@@ -1417,11 +1417,11 @@
           "@graph": [
             {
               "@type": "Organization",
-              "@id": "https://alhaq-initiative.org/#organization",
+              "@id": "https://alhaq.uk/#organization",
               "name": "Al-Haq Studio",
               "alternateName": "Al-Haq Digital Services & Solutions",
               "url": "https://alhaq.uk",
-              "logo": "https://alhaq-initiative.org/assets/images/Initiative-Logo.png",
+              "logo": "https://alhaq.uk/assets/images/Initiative-Logo.png",
               "founder": {
                 "@type": "Person",
                 "name": "Habibur Rahman Mukhlis"
@@ -1429,10 +1429,10 @@
             },
             {
               "@type": "WebSite",
-              "@id": "https://alhaq-initiative.org/#website",
-              "url": "https://alhaq-initiative.org",
+              "@id": "https://alhaq.uk/initiative/#website",
+              "url": "https://alhaq.uk/initiative/",
               "name": "Al-Haq Initiative",
-              "publisher": { "@id": "https://alhaq-initiative.org/#organization" }
+              "publisher": { "@id": "https://alhaq.uk/#organization" }
             },
             {
               "@type": "SoftwareApplication",
@@ -1440,7 +1440,7 @@
               "operatingSystem": "Android, Web",
               "applicationCategory": "ProductivityApplication",
               "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-              "author": { "@id": "https://alhaq-initiative.org/#organization" }
+              "author": { "@id": "https://alhaq.uk/#organization" }
             }
           ]
         };

@@ -8,28 +8,28 @@
 (function (global) {
   'use strict';
 
-  const SITE_BASE = 'https://alhaq-initiative.org';
+  const SITE_BASE = 'https://alhaq.uk/initiative';
   const INDEX_URL = '/hf-space-chatbot/site_index.json';
 
   const CANONICAL_ROUTES = {
     '/': `${SITE_BASE}/`,
-    '/index.html': `${SITE_BASE}/index.html`,
-    '/about': `${SITE_BASE}/about.html`,
-    '/about.html': `${SITE_BASE}/about.html`,
-    '/services': `${SITE_BASE}/services.html`,
-    '/services.html': `${SITE_BASE}/services.html`,
-    '/projects': `${SITE_BASE}/services.html`,
-    '/projects.html': `${SITE_BASE}/services.html`,
-    '/products': `${SITE_BASE}/products.html`,
-    '/products.html': `${SITE_BASE}/products.html`,
-    '/library': `${SITE_BASE}/library.html`,
-    '/library.html': `${SITE_BASE}/library.html`,
-    '/books': `${SITE_BASE}/library.html`,
-    '/all-infographics': `${SITE_BASE}/all-infographics.html`,
-    '/all-infographics.html': `${SITE_BASE}/all-infographics.html`,
-    '/infographics': `${SITE_BASE}/all-infographics.html`,
-    '/media': `${SITE_BASE}/media.html`,
-    '/media.html': `${SITE_BASE}/media.html`,
+    '/index.html': `${SITE_BASE}/`,
+    '/about': `${SITE_BASE}/about/`,
+    '/about.html': `${SITE_BASE}/about/`,
+    '/services': `${SITE_BASE}/`,
+    '/services.html': `${SITE_BASE}/`,
+    '/projects': `${SITE_BASE}/`,
+    '/projects.html': `${SITE_BASE}/`,
+    '/products': 'https://alhaq.uk/products',
+    '/products.html': 'https://alhaq.uk/products',
+    '/library': `${SITE_BASE}/library/`,
+    '/library.html': `${SITE_BASE}/library/`,
+    '/books': `${SITE_BASE}/library/`,
+    '/all-infographics': `${SITE_BASE}/infographics/`,
+    '/all-infographics.html': `${SITE_BASE}/infographics/`,
+    '/infographics': `${SITE_BASE}/infographics/`,
+    '/media': `${SITE_BASE}/media/`,
+    '/media.html': `${SITE_BASE}/media/`,
     '/quran': `${SITE_BASE}/quran.html`,
     '/quran.html': `${SITE_BASE}/quran.html`,
     '/quranhub': `${SITE_BASE}/quranhub.html`,
@@ -38,32 +38,32 @@
     '/alhaq-hub.html': `${SITE_BASE}/alhaq-hub.html`,
     '/alhaq-hub-join-beta': `${SITE_BASE}/alhaq-hub-join-beta.html`,
     '/alhaq-hub-join-beta.html': `${SITE_BASE}/alhaq-hub-join-beta.html`,
-    '/help': `${SITE_BASE}/help.html`,
-    '/help.html': `${SITE_BASE}/help.html`,
-    '/faq': `${SITE_BASE}/help.html`,
-    '/contact': `${SITE_BASE}/contact.html`,
-    '/contact.html': `${SITE_BASE}/contact.html`,
-    '/donate': `${SITE_BASE}/donate.html`,
-    '/donate.html': `${SITE_BASE}/donate.html`,
-    '/support': `${SITE_BASE}/help.html`,
-    '/support_hub': `${SITE_BASE}/help.html`,
-    '/support_hub.html': `${SITE_BASE}/help.html`,
-    '/docs': `${SITE_BASE}/legal/docs.html`,
-    '/docs.html': `${SITE_BASE}/docs.html`,
-    '/golden-speech': `${SITE_BASE}/golden-speech.html`,
-    '/golden-speech.html': `${SITE_BASE}/golden-speech.html`,
-    '/amnshield_join_beta': `${SITE_BASE}/amnshield_join_beta.html`,
-    '/amnshield_join_beta.html': `${SITE_BASE}/amnshield_join_beta.html`,
-    '/publications': `${SITE_BASE}/publications.html`,
-    '/publications.html': `${SITE_BASE}/publications.html`,
-    '/legal/docs': `${SITE_BASE}/legal/docs.html`,
-    '/legal/docs.html': `${SITE_BASE}/legal/docs.html`,
-    '/legal/privacy': `${SITE_BASE}/legal/privacy_hub.html`,
-    '/legal/privacy_hub': `${SITE_BASE}/legal/privacy_hub.html`,
-    '/legal/privacy_hub.html': `${SITE_BASE}/legal/privacy_hub.html`,
-    '/legal/terms': `${SITE_BASE}/legal/terms_hub.html`,
-    '/legal/terms_hub': `${SITE_BASE}/legal/terms_hub.html`,
-    '/legal/terms_hub.html': `${SITE_BASE}/legal/terms_hub.html`,
+    '/help': 'https://alhaq.uk/support',
+    '/help.html': 'https://alhaq.uk/support',
+    '/faq': 'https://alhaq.uk/support',
+    '/contact': 'https://alhaq.uk/support',
+    '/contact.html': 'https://alhaq.uk/support',
+    '/donate': 'https://alhaq.uk/support',
+    '/donate.html': 'https://alhaq.uk/support',
+    '/support': 'https://alhaq.uk/support',
+    '/support_hub': 'https://alhaq.uk/support',
+    '/support_hub.html': 'https://alhaq.uk/support',
+    '/docs': 'https://alhaq.uk/legal/',
+    '/docs.html': 'https://alhaq.uk/legal/',
+    '/golden-speech': `${SITE_BASE}/golden-speech/`,
+    '/golden-speech.html': `${SITE_BASE}/golden-speech/`,
+    '/amnshield_join_beta': 'https://amnishield.com/',
+    '/amnshield_join_beta.html': 'https://amnishield.com/',
+    '/publications': `${SITE_BASE}/publications/`,
+    '/publications.html': `${SITE_BASE}/publications/`,
+    '/legal/docs': 'https://alhaq.uk/legal/',
+    '/legal/docs.html': 'https://alhaq.uk/legal/',
+    '/legal/privacy': 'https://alhaq.uk/legal/privacy',
+    '/legal/privacy_hub': 'https://alhaq.uk/legal/privacy',
+    '/legal/privacy_hub.html': 'https://alhaq.uk/legal/privacy',
+    '/legal/terms': 'https://alhaq.uk/legal/terms',
+    '/legal/terms_hub': 'https://alhaq.uk/legal/terms',
+    '/legal/terms_hub.html': 'https://alhaq.uk/legal/terms',
   };
 
   const STOPWORDS = new Set([
@@ -144,7 +144,7 @@
       if (cleanUrl.startsWith('/')) {
         const cleanPath = cleanUrl.split('?')[0].split('#')[0];
         cleanUrl = CANONICAL_ROUTES[cleanPath] || (SITE_BASE + cleanPath);
-      } else if (cleanUrl.includes('alhaq-initiative.org')) {
+      } else if (cleanUrl.includes('alhaq.uk')) {
         try {
           const u = new URL(cleanUrl);
           cleanUrl = CANONICAL_ROUTES[u.pathname] || cleanUrl;
@@ -165,7 +165,7 @@
   function generateFallbackAnswer(query, retrievedChunks) {
     const qLower = query.toLowerCase();
     let text = '';
-    let targetLink = `${SITE_BASE}/about.html`;
+    let targetLink = `${SITE_BASE}/about/`;
     let targetLabel = 'About Al-Haq Initiative';
 
     if (qLower.includes('amnshield') || qLower.includes('shield') || qLower.includes('habit') || qLower.includes('protection')) {
@@ -182,19 +182,19 @@
       targetLabel = 'Open Quran Hub';
     } else if (qLower.includes('library') || qLower.includes('book') || qLower.includes('faith sellers') || qLower.includes('nawadir')) {
       text = 'The Library & Media Hub contains our original authored books, translations against primary Arabic sources, booklets, and documentary snippets.';
-      targetLink = `${SITE_BASE}/library.html`;
+      targetLink = `${SITE_BASE}/library/`;
       targetLabel = 'Explore the Library';
     } else if (qLower.includes('donate') || qLower.includes('support') || qLower.includes('sponsor') || qLower.includes('help')) {
       text = 'You can support our work through direct sponsorship or GitHub Sponsors. All software is developed by Al-Haq Studio and offered to the public through the Al-Haq Initiative.';
-      targetLink = `${SITE_BASE}/donate.html`;
+      targetLink = 'https://alhaq.uk/support';
       targetLabel = 'Support & Donate';
     } else if (retrievedChunks && retrievedChunks.length > 0) {
       text = retrievedChunks[0].text;
-      targetLink = retrievedChunks[0].url || `${SITE_BASE}/services.html`;
+      targetLink = retrievedChunks[0].url || `${SITE_BASE}/`;
       targetLabel = retrievedChunks[0].page || 'Learn More';
     } else {
       text = 'The Al-Haq Initiative is a personal digital and literary movement led by Habibur Rahman Mukhlis focused on truth in history and digital wellbeing.';
-      targetLink = `${SITE_BASE}/services.html`;
+      targetLink = `${SITE_BASE}/`;
       targetLabel = 'Explore Our Projects';
     }
 
@@ -204,8 +204,8 @@
   function getLiveBrowserContext() {
     if (typeof document === 'undefined') {
       return {
-        domain: 'alhaq-initiative.org',
-        path: '/',
+        domain: 'alhaq.uk',
+        path: '/initiative/',
         pageTitle: 'Al-Haq Initiative',
         pageContent: ''
       };
@@ -213,8 +213,8 @@
     const contentNode = document.querySelector('main') || document.querySelector('article') || document.body;
     if (!contentNode) {
       return {
-        domain: window.location.hostname || 'alhaq-initiative.org',
-        path: window.location.pathname || '/',
+        domain: window.location.hostname || 'alhaq.uk',
+        path: window.location.pathname || '/initiative/',
         pageTitle: document.title || 'Al-Haq Initiative',
         pageContent: ''
       };
@@ -229,8 +229,8 @@
       rawText = rawText.substring(0, 6000) + '... [truncated]';
     }
     return {
-      domain: window.location.hostname || 'alhaq-initiative.org',
-      path: window.location.pathname || '/',
+      domain: window.location.hostname || 'alhaq.uk',
+      path: window.location.pathname || '/initiative/',
       pageTitle: document.title || 'Al-Haq Initiative',
       pageContent: rawText
     };

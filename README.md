@@ -4,7 +4,7 @@
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?style=flat-square&logo=github)](https://github.com/sponsors/habibmukhlis)
 [![Patreon](https://img.shields.io/badge/Patreon-alhaq-FF424D?style=flat-square&logo=patreon)](https://patreon.com/alhaq)
 
-This is the official website for Al-Haq Initiative (alhaq-initiative.org).
+This is the official website for Al-Haq Initiative (alhaq.uk/initiative).
 
 ## Features
 
@@ -127,9 +127,9 @@ Key cleanup actions applied:
 
 1. Removed obsolete references to a generic "web app"; meta descriptions standardized to say "AmnShield suite: Browser Extension, Mobile Apps, Desktop Manager & Desktop App".
 2. Standardized official contact emails across all AmnShield pages:
-   - info@alhaq-initiative.org (general information)
-   - contact@alhaq-initiative.org (general inquiries)
-   - support@alhaq-initiative.org (technical/support)
+   - info@alhaq.uk (general information)
+   - contact@alhaq.uk (general inquiries)
+   - support@alhaq.uk (technical/support)
 3. Replaced all instances of the legacy domain `support@alhaqds.software`.
 4. Injected the global `/assets/js/site.js` script into AmnShield privacy/support/terms & product privacy pages for consistent:
    - Canonical link handling
